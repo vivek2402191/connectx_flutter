@@ -15,10 +15,7 @@ dependencies:
   socket_io_client: ^2.0.3+1
   flutter_webrtc: ^0.11.4
   intl: ^0.19.0
-  cached_network_image: ^3.3.1
-  cupertino_icons: ^1.0.8
   flutter_rating_bar: ^4.0.1
-  image_picker: ^1.0.7
 
 dev_dependencies:
   flutter_test:
@@ -27,19 +24,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/images/
-  # To use Poppins fonts:
-  # 1. Download from https://fonts.google.com/specimen/Poppins
-  # 2. Place .ttf files in assets/fonts/
-  # 3. Uncomment below:
-  # fonts:
-  #   - family: Poppins
-  #     fonts:
-  #       - asset: assets/fonts/Poppins-Regular.ttf
-  #       - asset: assets/fonts/Poppins-Medium.ttf
-  #         weight: 500
-  #       - asset: assets/fonts/Poppins-SemiBold.ttf
-  #         weight: 600
-  #       - asset: assets/fonts/Poppins-Bold.ttf
-  #         weight: 700

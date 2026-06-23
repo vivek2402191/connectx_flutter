@@ -2,7 +2,7 @@ name: Build ConnectX APK
 
 on:
   push:
-    branches: [main]
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
@@ -18,14 +18,32 @@ jobs:
           flutter-version: '3.22.x'
           channel: 'stable'
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Generate Android platform files
+        run: |
+          cd ..
+          flutter create --project-name connectx --platforms android temp_connectx
+          cp -r temp_connectx/android $GITHUB_WORKSPACE/
+          cp -r temp_connectx/test $GITHUB_WORKSPACE/ 2>/dev/null || true
+          cp temp_connectx/analysis_options.yaml $GITHUB_WORKSPACE/ 2>/dev/null || true
+          rm -rf temp_connectx
+
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build APK
-        run: flutter build apk --release
+      - name: Accept Android licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+
+      - name: Build Debug APK
+        run: flutter build apk --debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: connectx-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: connectx-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
